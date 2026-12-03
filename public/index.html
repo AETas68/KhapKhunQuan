@@ -235,6 +235,52 @@ tr:hover .sticky-col{background:#F7F4F0}
   /* Bán hàng: chỉ giữ Tên · Giá bán · SL · Doanh thu · Lãi (ẩn giá vốn & lãi/suất cho thẻ gọn) */
   #bh-tbody tr.bh-item-row td:nth-child(3),#bh-tbody tr.bh-item-row td:nth-child(4){display:none}
 
+  /* [v15] hộp thoại dạng ngăn kéo từ đáy; nằm TRÊN thanh đáy */
+  .modal-bg{z-index:1400;align-items:flex-end}
+  .modal{min-width:0;width:100%;max-width:100%!important;max-height:92vh;padding:14px 14px calc(14px + env(safe-area-inset-bottom));border-bottom:0}
+  .modal-close{min-width:44px;min-height:44px;font-size:18px}
+  #mob-sheet-bg{z-index:1490}#mob-sheet{z-index:1500}
+  /* ngăn kéo tìm kiếm (thay <select> dài) bám mép TRÊN để bàn phím không che */
+  #mob-sheet.pick{top:0;bottom:auto;border-top:0;border-bottom:3px solid var(--border2);transform:translateY(-105%);max-height:78vh;padding-top:env(safe-area-inset-top)}
+  #mob-sheet.pick.open{transform:none}
+  .pick-search{width:100%;margin:2px 0 8px;font-size:17px;min-height:50px}
+  .pick-item{display:block;width:100%;min-height:52px;padding:10px 12px;margin:0;border:0;border-bottom:1px solid var(--border);background:var(--white);text-align:left;font-family:inherit;font-size:16px;color:var(--text1);cursor:pointer}
+  .pick-item.cur{background:#f0fdfa;font-weight:700;box-shadow:inset 4px 0 0 var(--teal)}
+  .pick-item small{display:block;color:var(--text3);font-size:11px}
+  .pick-more{padding:10px;font-size:12px;color:var(--text3);text-align:center}
+  .sel-proxy{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--border);background:var(--white);font-family:inherit;font-size:16px;text-align:left;color:var(--text1);cursor:pointer}
+  .sel-proxy.empty{color:var(--text3)}
+  .sel-proxy::after{content:"🔍";font-size:15px;opacity:.6}
+  .m-gone{display:none!important}
+  /* ‹ Tháng 11/2026 › */
+  .mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 10px;background:var(--white);border:2px solid var(--border2)}
+  .mnav button{width:56px;min-height:50px;border:0;background:var(--bg);font-size:26px;font-weight:700;color:var(--text1);cursor:pointer;touch-action:manipulation}
+  .mnav button:active{background:var(--teal);color:#fff}
+  .mnav span{flex:1;text-align:center;font-size:17px;font-weight:700}
+  /* thẻ chọn nhanh */
+  .m-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .m-chips::-webkit-scrollbar{display:none}
+  .m-chips button{flex:0 0 auto;min-height:42px;padding:6px 14px;border:2px solid var(--border2);background:var(--white);font-family:inherit;font-size:14px;font-weight:700;color:var(--text1);cursor:pointer;white-space:nowrap}
+  .m-chips button:active{background:var(--teal);color:#fff;border-color:var(--teal2)}
+  .m-chips .lbl{flex:0 0 auto;align-self:center;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase}
+  /* thẻ 2 dòng cho sổ nhập hàng / sổ hủy hàng */
+  table.m-card tr.m-row{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;padding:8px 12px}
+  table.m-card tr.m-row>td.m-hide{display:none!important}
+  table.m-card tr.m-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;background:var(--bg);border:2px solid var(--border2)}
+  table.m-card tr.m-foot>td{display:block;border:0;padding:2px 0;text-align:left;font-weight:700}
+  table.m-card tr.m-foot>td::before{content:none!important}
+  table.m-card tr.m-foot>td.m-hide{display:none!important}
+  table.m-card tr.m-row::before{content:"";order:2;flex-basis:100%;height:0}
+  table.m-card tr.m-row>td{display:block;border:0;padding:0;min-width:0!important;text-align:left}
+  table.m-card tr.m-row>td::before{content:none!important}
+  table.m-card tr.m-row>td.m-title{order:0;flex:1 1 0;font-size:16px;font-weight:700;padding:2px 0}
+  table.m-card tr.m-row>td.m-amt{order:1;flex:0 0 auto;font-size:16px;font-weight:700;text-align:right}
+  table.m-card tr.m-row>td.m-meta{order:3;font-size:12.5px;color:var(--text3);padding:1px 0}
+  table.m-card tr.m-row>td.m-meta[data-short]::before{content:attr(data-short)" "!important;font-size:12px;font-weight:700}
+  table.m-card tr.m-row>td.m-meta+td.m-meta:not(.m-hide)::after{content:none}
+  table.m-card tr.m-row>td.m-act{order:9;margin-left:auto;display:flex;gap:6px;justify-content:flex-end}
+  table.m-card tr.m-row>td.m-act .btn,table.m-card tr.m-row>td.m-act button{min-height:40px;min-width:40px}
+
   /* ── Nút − [số] + ── */
   .qty-step{display:flex;justify-content:flex-end}
   .qty-step .qs-btn{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:2px solid var(--border2);background:var(--white);font-size:26px;font-weight:700;line-height:1;color:var(--text1);cursor:pointer;padding:0 0 3px;touch-action:manipulation}
@@ -243,6 +289,19 @@ tr:hover .sticky-col{background:#F7F4F0}
   .form-group .qty-step{justify-content:stretch}
   .form-group .qty-step input{flex:1;max-width:none!important}
 }
+
+/* [v15] Chốt kỳ */
+.ck-opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--border);padding:10px 12px;margin:8px 0;cursor:pointer;background:var(--white)}
+.ck-opt.sel{border-color:var(--teal);background:#f0fdfa}
+.ck-opt input{width:auto;margin-top:3px;min-height:0}
+.ck-opt b{display:block;font-size:14px}.ck-opt small{display:block;color:var(--text3);font-size:12px;margin-top:2px;line-height:1.4}
+.ck-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.ck-kpi{border:1px solid var(--border);padding:8px;background:var(--bg);min-width:0}
+.ck-kpi span{display:block;font-size:10px;color:var(--text3);text-transform:uppercase;font-weight:700}.ck-kpi b{font-size:15px}
+.ck-warn{background:#FFF8E1;border:1px solid var(--amber);padding:8px 10px;margin:8px 0;font-size:12px;line-height:1.5}
+.ck-hist{border-bottom:1px solid var(--border);padding:8px 0;font-size:12.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ck-hist .grow{flex:1;min-width:200px}
+#tk-chot-banner .ck-banner{background:#f0fdfa;border:2px solid var(--teal);padding:8px 12px;margin-bottom:10px;font-size:12.5px;line-height:1.5}
 
 /* LOGIN */
 .login-overlay{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;align-items:center;justify-content:center}
@@ -1151,7 +1210,7 @@ tr:hover .sticky-col{background:#F7F4F0}
     </div>
     <input type="text" id="tk-search" placeholder="🔍 Tìm NVL..." style="max-width:180px" oninput="renderTonKho_Debounced()">
     <button class="btn btn-outline btn-sm" onclick="autoCalcTon()" title="Làm mới tính toán từ dữ liệu nhập hàng & bán hàng">⚡ Làm Mới</button>
-    <button class="btn btn-teal btn-sm" onclick="chotThang()" title="Tồn Cuối tháng này → Tồn Đầu tháng sau">✅ Chốt Tháng</button>
+    <button class="btn btn-teal btn-sm" onclick="openChotKy()" title="Chốt kỳ: Kết chuyển tồn sang tháng mới, hoặc Reset trắng khi mở cửa hàng mới">🔒 Chốt Kỳ</button>
     <button class="btn btn-outline btn-sm" style="border-color:var(--red);color:var(--red)" onclick="datLaiMocTonKho()" title="Bỏ qua lịch sử cũ — Tồn Đầu = đúng tổng đã Nhập Hàng, không âm">🔄 Đặt Lại Mốc</button>
     <div class="metrics" style="grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:0;flex:1">
       <div class="metric" title="Tồn Cuối = Tồn Đầu + Nhập − Xuất (Xuất tính từ Bán Hàng + Hủy Hàng thực tế)"><div class="metric-label">Tổng Giá Trị Tồn</div><div class="metric-val fs11 mono" id="tk-total-val">0đ</div></div>
@@ -1162,6 +1221,7 @@ tr:hover .sticky-col{background:#F7F4F0}
     </div>
   </div>
 
+  <div id="tk-chot-banner"></div>
   <div id="tk-groups"></div>
 </div>
 
@@ -1455,6 +1515,19 @@ body: JSON.stringify({ passKhapKhun: passKK, passPinoong: passPN })
 <!-- ══════════════════════════════ MODALS ══ -->
 
 <!-- Modal: Thêm NVL -->
+<!-- [v15] CHỐT KỲ & KẾT CHUYỂN -->
+<div class="modal-bg" id="modal-chot-ky">
+  <div class="modal" style="max-width:760px">
+    <div class="modal-hdr"><span class="modal-title">🔒 Chốt Kỳ &amp; Kết Chuyển</span><button class="modal-close" onclick="closeModal('modal-chot-ky')">✕</button></div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px">
+      <div class="form-group"><label>Tháng cần chốt</label>
+        <select id="ck-thang" onchange="renderChotKy()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+      <div class="form-group"><label>Năm</label><input type="number" id="ck-nam" value="2026" onchange="renderChotKy()"></div>
+    </div>
+    <div id="ck-body"></div>
+  </div>
+</div>
+
 <div class="modal-bg" id="modal-nvl-add">
   <div class="modal">
     <div class="modal-hdr"><span class="modal-title">➕ Thêm Nguyên Vật Liệu Mới</span><button class="modal-close" onclick="closeModal('modal-nvl-add')">✕</button></div>
@@ -6470,7 +6543,7 @@ function renderTonKho(){
   if(!S.ton_data[mk]) S.ton_data[mk] = {};
 
   const filtered = S.nvl.filter(n => !q || n.ten.toLowerCase().includes(q));
-  let totalVal = 0, lowCount = 0, okCount = 0, negCount = 0, lechCount = 0;
+  let totalVal = 0, lowCount = 0, okCount = 0, negCount = 0, lechCount = 0, totalDauVal = 0;
 
   const BTP_KEY = '🍲 Nhóm BTP';
   // Nhóm BTP KHÔNG còn hiện trong Tồn Kho nữa — vì đã có BOM đa cấp
@@ -6488,6 +6561,8 @@ function renderTonKho(){
     const tonCuoi   = tonDau + nhapThang - xuat;
     const tonVal    = tonCuoi * n.gia;
     totalVal += tonVal;
+    const _giaDK = _giaDauKy(n.ten, mk);   // [v15] đơn giá đầu kỳ (undefined nếu kỳ này chưa có kết chuyển/reset)
+    if(_giaDK !== undefined) totalDauVal += tonDau * _giaDK;
 
     const isNeg = tonCuoi < 0;
     const isLow = !isNeg && tonCuoi < 1;
@@ -6555,6 +6630,7 @@ function renderTonKho(){
             onchange="setTonDauThang('${escHtml(n.ten)}','${mk}',this.value);renderTonKho()">
           ${n.quy_doi_bat && n.quy_doi_heso>0 ? `<button type="button" class="btn-icon" title="Nhập nhanh theo ${escHtml(n.quy_doi_dvt||'đv mua')} (1 ${escHtml(n.quy_doi_dvt||'đv')} = ${n.quy_doi_heso} ${n.dvt}) — khỏi tự quy đổi tay" style="border:none;background:none;cursor:pointer;font-size:12px;padding:0" onclick="nhapTonDauTheoQuyDoi('${escHtml(n.ten)}','${mk}')">🔄</button>` : ''}
         </div>
+        ${_giaDK !== undefined ? `<div class="fs10 txt-gray" style="margin-top:2px" title="Đơn giá đầu kỳ do Chốt Kỳ gán vào">ĐG đầu kỳ: ${fmt(_giaDK)}</div>` : ''}
       </td>
       <td class="mono txt-blue fw700" title="Tự tính từ phiếu Nhập Hàng — không cần nhập tay">
         ${fmtQty(nhapThang)}
@@ -6611,6 +6687,7 @@ function renderTonKho(){
   document.getElementById('tk-groups').innerHTML = groupsHtml;
 
   document.getElementById('tk-total-val').textContent = fmt(totalVal);
+  _ckRenderBanner(mk, totalDauVal);
   document.getElementById('tk-low-count').textContent = lowCount + ' mục';
   document.getElementById('tk-ok-count').textContent  = okCount  + ' mục';
   if(document.getElementById('tk-neg-count')) document.getElementById('tk-neg-count').textContent = negCount + ' mục';
@@ -6679,6 +6756,201 @@ function datLaiMocTonKho(){
   saveData();
   toast(`✅ Đã đặt mốc tồn kho tại tháng ${thang}/${nam} cho ${count} NVL — Tồn Đầu = đúng tổng đã Nhập Hàng, không còn số âm từ lịch sử cũ. Từ nay chỉ trừ khi có Bán Hàng/Hủy Hàng thực tế.`);
   renderTonKho();
+}
+
+
+// ═══════════════ [v15] CHỐT KỲ & KẾT CHUYỂN ═══════════════
+// Dữ liệu thêm (không đụng dữ liệu cũ):
+//   S.gia_dau_ky[mk][tenNVL]  = Đơn giá đầu kỳ của tháng mk (Kết chuyển: giá hiện hành của NVL; Reset: 0)
+//   S.chot_ky[]               = lưu trữ báo cáo mỗi lần chốt (để xem lại + Hoàn tác)
+// Tồn đầu vẫn dùng đúng S.ton_data[mk][ten] như trước nên Tồn Kho/Báo Cáo/Dự Báo không phải sửa gì.
+let _ckLoai = 'ketchuyen';
+let _ckAmVeKhong = true;
+function _ckAdmin(){ return !!currentUser && (!!currentUser.is_superadmin || currentUser.role === 'admin'); }
+function _giaDauKy(ten, mk){ const g = S.gia_dau_ky && S.gia_dau_ky[mk]; return g ? g[ten] : undefined; }
+function _ckNum(fn, fallback){ try{ const v = fn(); return (typeof v === 'number' && isFinite(v)) ? v : fallback; }catch(e){ return fallback; } }
+
+// Chụp số liệu của 1 tháng (chưa ghi gì vào dữ liệu)
+function _ckSnapshot(thang, nam){
+  _clearTonDauCache();
+  if(typeof _invalidateXuatNhapCache === 'function') _invalidateXuatNhapCache();   // luôn tính trên dữ liệu mới nhất
+  const mk = mkey(thang, nam);
+  const rows = []; let tongTonVal = 0, soAm = 0, soConTon = 0;
+  for(const n of S.nvl){
+    const tonDau = (_storedTonDau(n.ten, mk)) ?? _tonDauHienThi(n.ten, thang, nam);
+    const nhap = _nhapThangMK(n.ten, mk), xuat = _xuatThangMK(n.ten, mk);
+    const tonCuoi = tonDau + nhap - xuat;
+    const hienTrongTon = (n.nhom || '') !== '🍲 Nhóm BTP' && !n.khong_quan_ly_ton;  // giống màn Tồn Kho
+    if(hienTrongTon){
+      tongTonVal += tonCuoi * (Number(n.gia) || 0);
+      if(tonCuoi < -0.0001) soAm++; else if(tonCuoi > 0.0001) soConTon++;
+      rows.push({ ten:n.ten, dvt:n.dvt, ton_dau:+tonDau.toFixed(4), nhap:+nhap.toFixed(4), xuat:+xuat.toFixed(4), ton_cuoi:+tonCuoi.toFixed(4), gia:Number(n.gia)||0 });
+    }
+  }
+  const dt = _ckNum(()=>getTotalDTThang(mk),0), gv = _ckNum(()=>getTotalGVThang(mk),0), cp = _ckNum(()=>getTotalCPThang(mk),0);
+  const nhapTien = _ckNum(()=>getTotalNVLPurchase(mk),0);
+  const huy = (S.huy_hang && S.huy_hang[mk] || []).reduce((a,e)=>a+(parseFloat(e.thanh_tien)||0),0);
+  return { mk, rows, tongTonVal, soAm, soConTon, pl:{ doanh_thu:dt, gia_von:gv, chi_phi_van_hanh:cp, loi_nhuan:dt-gv-cp, tien_nhap_hang:nhapTien, huy_hang:huy } };
+}
+
+// Thực hiện chốt kỳ. loai = 'ketchuyen' | 'reset'
+function ketChuyenKy(loai, thang, nam, opts){
+  opts = opts || {};
+  const snap = _ckSnapshot(thang, nam);
+  const mk = snap.mk, moKy = getNextMK(thang, nam);
+  if(!S.ton_data) S.ton_data = {};
+  if(!S.gia_dau_ky) S.gia_dau_ky = {};
+  if(!Array.isArray(S.chot_ky)) S.chot_ky = [];
+  const truocTon = S.ton_data[moKy] ? JSON.parse(JSON.stringify(S.ton_data[moKy])) : null;   // để Hoàn tác
+  const truocGia = S.gia_dau_ky[moKy] ? JSON.parse(JSON.stringify(S.gia_dau_ky[moKy])) : null;
+  const newTon = {}, newGia = {}; let amVeKhong = 0;
+  for(const n of S.nvl){
+    if(loai === 'reset'){ newTon[n.ten] = 0; newGia[n.ten] = 0; continue; }
+    const tonDau = (_storedTonDau(n.ten, mk)) ?? _tonDauHienThi(n.ten, thang, nam);
+    let v = tonDau + _nhapThangMK(n.ten, mk) - _xuatThangMK(n.ten, mk);
+    if(opts.amVeKhong && v < 0){ v = 0; amVeKhong++; }
+    newTon[n.ten] = parseFloat(v.toFixed(4));
+    newGia[n.ten] = Number(n.gia) || 0;
+  }
+  S.ton_data[moKy] = newTon;
+  S.gia_dau_ky[moKy] = newGia;
+  S.chot_ky.push({
+    id: 'ck' + Date.now(), ky: mk, mo_ky: moKy, loai: loai,
+    at: new Date().toISOString(), by: (currentUser && currentUser.name) || '',
+    pl: snap.pl, tong_ton_val: Math.round(snap.tongTonVal), so_am: snap.soAm, so_con_ton: snap.soConTon,
+    am_ve_khong: amVeKhong, rows: snap.rows, truoc_ton: truocTon, truoc_gia: truocGia
+  });
+  _clearTonDauCache();
+  saveData();
+  return { moKy, amVeKhong };
+}
+
+function hoanTacChotKy(id){
+  const arr = S.chot_ky || [];
+  const r = arr[arr.length - 1];
+  if(!r || r.id !== id){ alert('Chỉ Hoàn tác được lần chốt kỳ GẦN NHẤT.'); return; }
+  if(!confirm('↩ Hoàn tác chốt kỳ ' + r.ky + '?\nTồn đầu và Đơn giá đầu kỳ của tháng ' + r.mo_ky + ' sẽ trở về như trước khi chốt.')) return;
+  if(r.truoc_ton) S.ton_data[r.mo_ky] = r.truoc_ton; else if(S.ton_data) delete S.ton_data[r.mo_ky];
+  if(r.truoc_gia) S.gia_dau_ky[r.mo_ky] = r.truoc_gia; else if(S.gia_dau_ky) delete S.gia_dau_ky[r.mo_ky];
+  S.chot_ky.pop();
+  _clearTonDauCache(); saveData(); renderChotKy();
+  if(document.getElementById('tk-groups')) renderTonKho();
+  toast('↩ Đã hoàn tác chốt kỳ ' + _ckLabel(r.ky));
+}
+
+function openChotKy(){
+  if(!_ckAdmin()){ alert('⛔ Chỉ Quản lý / Super Admin mới được Chốt kỳ.'); return; }
+  const th = parseInt(document.getElementById('tk-thang')?.value || S.thang) || (new Date().getMonth() + 1);
+  const na = parseInt(document.getElementById('tk-nam')?.value || S.nam) || new Date().getFullYear();
+  // Mặc định chốt THÁNG VỪA KẾT THÚC (nếu đang xem đúng tháng hiện tại thì lùi về tháng trước); vẫn đổi được.
+  const now = new Date();
+  let ckT = th, ckN = na;
+  if(th === now.getMonth() + 1 && na === now.getFullYear()){ ckT = th === 1 ? 12 : th - 1; ckN = th === 1 ? na - 1 : na; }
+  document.getElementById('ck-thang').value = ckT;
+  document.getElementById('ck-nam').value = ckN;
+  _ckLoai = 'ketchuyen';
+  renderChotKy();
+  openModal('modal-chot-ky');
+}
+function _ckSetLoai(v){ _ckLoai = v; renderChotKy(); }
+function _ckSetAm(v){ _ckAmVeKhong = !!v; }
+function _ckFmtTime(iso){ try{ return new Date(iso).toLocaleString('vi-VN'); }catch(e){ return iso || ''; } }
+function _ckLabel(mk){ const a = String(mk).split('-'); return parseInt(a[1]) + '/' + a[0]; }
+
+function renderChotKy(){
+  const box = document.getElementById('ck-body'); if(!box) return;
+  const thang = parseInt(document.getElementById('ck-thang').value) || 1;
+  const nam = parseInt(document.getElementById('ck-nam').value) || new Date().getFullYear();
+  const snap = _ckSnapshot(thang, nam);
+  const moKy = getNextMK(thang, nam);
+  const daCoTonDau = Object.keys((S.ton_data && S.ton_data[moKy]) || {}).length;
+  const daChot = (S.chot_ky || []).some(r => r.ky === snap.mk);
+  const isReset = _ckLoai === 'reset';
+  let h = `<div class="ck-kpis">
+    <div class="ck-kpi"><span>Doanh thu ${_ckLabel(snap.mk)}</span><b class="mono">${fmt(snap.pl.doanh_thu)}</b></div>
+    <div class="ck-kpi"><span>Giá vốn</span><b class="mono">${fmt(snap.pl.gia_von)}</b></div>
+    <div class="ck-kpi"><span>Lợi nhuận ròng</span><b class="mono ${snap.pl.loi_nhuan<0?'txt-red':'txt-green'}">${fmt(snap.pl.loi_nhuan)}</b></div>
+    <div class="ck-kpi"><span>Tồn cuối (${snap.soConTon} mục)</span><b class="mono">${fmt(Math.round(snap.tongTonVal))}</b></div>
+    <div class="ck-kpi"><span>Tồn âm</span><b class="${snap.soAm?'txt-red':''}">${snap.soAm} mục</b></div>
+  </div>
+  <div class="fs11 txt-gray" style="margin-bottom:4px">Chốt kỳ <b>${_ckLabel(snap.mk)}</b> → mở kỳ mới <b>${_ckLabel(moKy)}</b>. Báo cáo kỳ cũ được <b>lưu trữ lại</b> (xem ở "Lịch sử chốt kỳ" bên dưới); dữ liệu bán hàng / nhập hàng của các tháng cũ vẫn giữ nguyên.</div>`;
+  if(daChot) h += `<div class="ck-warn">ℹ️ Kỳ ${_ckLabel(snap.mk)} đã từng được chốt. Chốt lại sẽ thêm một bản lưu mới và ghi đè Tồn đầu tháng ${_ckLabel(moKy)}.</div>`;
+  if(daCoTonDau) h += `<div class="ck-warn">⚠️ Tháng ${_ckLabel(moKy)} đang có sẵn Tồn đầu cho ${daCoTonDau} NVL (do chốt/sửa tay trước đó) — sẽ bị <b>ghi đè</b>. Bạn có thể bấm <b>↩ Hoàn tác</b> ngay sau đó nếu cần.</div>`;
+  h += `<label class="ck-opt ${!isReset?'sel':''}"><input type="radio" name="ck-loai" ${!isReset?'checked':''} onchange="_ckSetLoai('ketchuyen')">
+      <span><b>🔁 Chốt kỳ &amp; Kết chuyển</b><small>Lấy Tồn cuối tháng ${_ckLabel(snap.mk)} gán vào Tồn đầu và Đơn giá đầu kỳ của tháng ${_ckLabel(moKy)}. Dùng hàng tháng cho cùng 1 cửa hàng đang hoạt động liên tục.</small></span></label>
+    <label class="ck-opt ${isReset?'sel':''}"><input type="radio" name="ck-loai" ${isReset?'checked':''} onchange="_ckSetLoai('reset')">
+      <span><b>🧹 Chốt kỳ &amp; Reset trắng</b><small>Lưu trữ báo cáo tháng cũ, nhưng gán Tồn đầu = 0 và Đơn giá đầu kỳ = 0 cho tháng ${_ckLabel(moKy)}. Dùng khi mở cửa hàng mới, nghỉ bán dài ngày, hoặc muốn làm lại từ đầu.</small></span></label>`;
+  if(!isReset){
+    h += `<label style="display:flex;gap:8px;align-items:center;font-size:12.5px;margin:6px 0;cursor:pointer"><input type="checkbox" style="width:auto;min-height:0" ${_ckAmVeKhong?'checked':''} onchange="_ckSetAm(this.checked)"> Đưa tồn ÂM về 0 khi kết chuyển${snap.soAm?` (${snap.soAm} mục đang âm)`:''}</label>`;
+  }
+  h += `<button class="btn ${isReset?'btn-red':'btn-teal'}" style="width:100%;justify-content:center;margin-top:6px" onclick="ckThucHien()">${isReset?'🧹 Thực hiện Chốt kỳ & Reset trắng':'✅ Thực hiện Chốt kỳ & Kết chuyển'}</button>`;
+
+  // Lịch sử
+  const hist = (S.chot_ky || []).slice().reverse();
+  h += `<div class="card-title" style="margin-top:16px">📜 Lịch sử chốt kỳ (${hist.length})</div>`;
+  if(!hist.length) h += `<div class="txt-gray fs11">Chưa có lần chốt kỳ nào.</div>`;
+  hist.forEach((r, i) => {
+    h += `<div class="ck-hist"><div class="grow"><b>${_ckLabel(r.ky)} → ${_ckLabel(r.mo_ky)}</b> · ${r.loai==='reset'?'🧹 Reset trắng':'🔁 Kết chuyển'}<br>
+      <span class="txt-gray fs11">${_ckFmtTime(r.at)} · ${escHtml(r.by||'')} · DT ${fmt(r.pl.doanh_thu)} · LN <span class="${r.pl.loi_nhuan<0?'txt-red':''}">${fmt(r.pl.loi_nhuan)}</span></span></div>
+      <button class="btn btn-outline btn-sm" onclick="ckXem('${r.id}')">👁 Xem</button>
+      ${i===0?`<button class="btn btn-outline btn-sm" style="border-color:var(--red);color:var(--red)" onclick="hoanTacChotKy('${r.id}')">↩ Hoàn tác</button>`:''}</div>`;
+  });
+  box.innerHTML = h;
+}
+
+function ckThucHien(){
+  const thang = parseInt(document.getElementById('ck-thang').value);
+  const nam = parseInt(document.getElementById('ck-nam').value);
+  if(!thang || !nam){ alert('Chọn tháng và năm cần chốt.'); return; }
+  const moKy = getNextMK(thang, nam);
+  const msg = _ckLoai === 'reset'
+    ? `🧹 CHỐT KỲ & RESET TRẮNG\n\n• Lưu trữ báo cáo tháng ${_ckLabel(mkey(thang,nam))}\n• Tồn đầu và Đơn giá đầu kỳ của tháng ${_ckLabel(moKy)} = 0 cho TẤT CẢ NVL\n\nDữ liệu bán hàng / nhập hàng cũ không bị xoá. Tiếp tục?`
+    : `🔁 CHỐT KỲ & KẾT CHUYỂN\n\n• Lưu trữ báo cáo tháng ${_ckLabel(mkey(thang,nam))}\n• Tồn cuối → Tồn đầu & Đơn giá đầu kỳ tháng ${_ckLabel(moKy)}\n\nTiếp tục?`;
+  if(!confirm(msg)) return;
+  const res = ketChuyenKy(_ckLoai, thang, nam, { amVeKhong: _ckLoai === 'ketchuyen' && _ckAmVeKhong });
+  const [ny, nt] = res.moKy.split('-').map(Number);
+  if(document.getElementById('tk-thang')) document.getElementById('tk-thang').value = nt;
+  if(document.getElementById('tk-nam')) document.getElementById('tk-nam').value = ny;
+  if(document.getElementById('tk-groups')) renderTonKho();
+  renderChotKy();
+  toast(_ckLoai === 'reset'
+    ? `🧹 Đã chốt kỳ ${thang}/${nam} và reset trắng tháng ${nt}/${ny}.`
+    : `✅ Đã chốt kỳ ${thang}/${nam} và kết chuyển sang tháng ${nt}/${ny}${res.amVeKhong?` (${res.amVeKhong} mục âm đưa về 0)`:''}.`);
+}
+
+function ckXem(id){
+  const r = (S.chot_ky || []).find(x => x.id === id); if(!r) return;
+  const rows = (r.rows || []).filter(x => Math.abs(x.ton_dau) > 0.0001 || Math.abs(x.nhap) > 0.0001 || Math.abs(x.xuat) > 0.0001 || Math.abs(x.ton_cuoi) > 0.0001);
+  document.getElementById('ck-body').innerHTML = `
+    <button class="btn btn-outline btn-sm" onclick="renderChotKy()">← Quay lại</button>
+    <div class="card-title" style="margin-top:10px">📁 Báo cáo đã lưu — kỳ ${_ckLabel(r.ky)} (${r.loai==='reset'?'Reset trắng':'Kết chuyển'})</div>
+    <div class="fs11 txt-gray">Chốt lúc ${_ckFmtTime(r.at)} bởi ${escHtml(r.by||'')}</div>
+    <div class="ck-kpis">
+      <div class="ck-kpi"><span>Doanh thu</span><b class="mono">${fmt(r.pl.doanh_thu)}</b></div>
+      <div class="ck-kpi"><span>Giá vốn</span><b class="mono">${fmt(r.pl.gia_von)}</b></div>
+      <div class="ck-kpi"><span>Chi phí vận hành</span><b class="mono">${fmt(r.pl.chi_phi_van_hanh)}</b></div>
+      <div class="ck-kpi"><span>Lợi nhuận ròng</span><b class="mono ${r.pl.loi_nhuan<0?'txt-red':'txt-green'}">${fmt(r.pl.loi_nhuan)}</b></div>
+      <div class="ck-kpi"><span>Tiền nhập hàng</span><b class="mono">${fmt(r.pl.tien_nhap_hang)}</b></div>
+      <div class="ck-kpi"><span>Hủy hàng</span><b class="mono">${fmt(r.pl.huy_hang)}</b></div>
+    </div>
+    <div class="tbl-wrap" style="max-height:50vh;overflow:auto"><table class="no-card"><thead><tr><th>NVL</th><th>ĐVT</th><th>Tồn đầu</th><th>Nhập</th><th>Xuất</th><th>Tồn cuối</th><th>Giá</th></tr></thead><tbody>
+    ${rows.map(x=>`<tr><td class="fw700">${escHtml(x.ten)}</td><td>${escHtml(x.dvt||'')}</td><td class="mono">${fmtQty(x.ton_dau)}</td><td class="mono">${fmtQty(x.nhap)}</td><td class="mono">${fmtQty(x.xuat)}</td><td class="mono fw700 ${x.ton_cuoi<0?'txt-red':''}">${fmtQty(x.ton_cuoi)}</td><td class="mono">${fmt(x.gia)}</td></tr>`).join('') || '<tr><td colspan="7" class="txt-gray">Không có NVL phát sinh.</td></tr>'}
+    </tbody></table></div>`;
+}
+
+// Dải thông tin trên trang Tồn Kho cho tháng đang xem
+function _ckRenderBanner(mk, totalDauVal){
+  const el = document.getElementById('tk-chot-banner'); if(!el) return;
+  const closed = (S.chot_ky || []).filter(r => r.ky === mk).pop();
+  const opened = (S.chot_ky || []).filter(r => r.mo_ky === mk).pop();
+  let h = '';
+  if(opened){
+    h += `<div class="ck-banner">🔓 Tồn đầu kỳ ${_ckLabel(mk)} đến từ <b>${opened.loai==='reset'?'🧹 Reset trắng':'🔁 Kết chuyển'}</b> kỳ ${_ckLabel(opened.ky)} (${_ckFmtTime(opened.at)}). Giá trị tồn đầu kỳ: <b class="mono">${fmt(Math.round(totalDauVal))}</b></div>`;
+  }
+  if(closed){
+    h += `<div class="ck-banner" style="border-color:var(--amber);background:#FFF8E1">🔒 Kỳ ${_ckLabel(mk)} đã được chốt (${closed.loai==='reset'?'Reset trắng':'Kết chuyển'}) lúc ${_ckFmtTime(closed.at)} bởi ${escHtml(closed.by||'')}.</div>`;
+  }
+  el.innerHTML = h;
 }
 
 // ── Làm mới + lưu ───────────────────────────────────────────
@@ -9064,6 +9336,7 @@ let timerCapNhatBtp = null;
     document.getElementById('mob-sheet-bg').classList.remove('open');
   };
   function openSheet(title, build){
+    document.getElementById('mob-sheet').classList.remove('pick');   // quay về ngăn kéo từ đáy sau khi dùng ô tìm kiếm
     document.getElementById('mob-sheet-title').textContent = title;
     var body = document.getElementById('mob-sheet-body'); body.innerHTML = '';
     build(body);
@@ -9102,6 +9375,10 @@ let timerCapNhatBtp = null;
   ];
   window.mobOpenMore = function(){
     openSheet('☰ Mở rộng', function(body){
+      if (typeof openChotKy === 'function' && allowed('tonkho') && typeof _ckAdmin === 'function' && _ckAdmin()){
+        var hk = document.createElement('div'); hk.className='mob-grp'; hk.textContent='Cuối kỳ'; body.appendChild(hk);
+        act(body,'🔒','Chốt kỳ & Kết chuyển','Kết chuyển hoặc Reset trắng khi mở cửa hàng mới', function(){ openChotKy(); }, true);
+      }
       GROUPS.forEach(function(g){
         var shown = g[1].filter(allowed); if (!shown.length) return;
         var h = document.createElement('div'); h.className='mob-grp'; h.textContent=g[0]; body.appendChild(h);
@@ -9162,6 +9439,168 @@ let timerCapNhatBtp = null;
       b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); step(inp,d); }); return b; }
     wrap.appendChild(mk('−',-1)); wrap.appendChild(inp); wrap.appendChild(mk('+',1));
   }
+
+  // ═══ [v15] Nhập nhanh hơn ═══
+  function stripVN(x){ return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase(); }
+  function fire(el, type){ el.dispatchEvent(new Event(type,{bubbles:true})); }
+  function fireChange(el){
+    var hasIn = el.hasAttribute('oninput'), hasCh = el.hasAttribute('onchange');
+    if (hasIn || !hasCh) fire(el,'input');
+    if (hasCh || !hasIn) fire(el,'change');
+  }
+
+  // (a) Bàn phím số cho mọi ô số
+  function numericKeys(scope){
+    scope.querySelectorAll('input[type=number]:not([inputmode])').forEach(function(i){ i.setAttribute('inputmode','decimal'); });
+  }
+
+  // (b) ‹ Tháng 11/2026 › thay cho 2 ô chọn tháng + năm
+  function monthNav(scope){
+    scope.querySelectorAll('select[id$="-thang"]').forEach(function(sel){
+      if (sel.getAttribute('data-mnav')) return;
+      var yr = document.getElementById(sel.id.replace(/-thang$/,'-nam'));
+      if (!yr || sel.options.length !== 12) return;
+      sel.setAttribute('data-mnav','1');
+      var g1 = sel.closest('.form-group') || sel, g2 = yr.closest('.form-group') || yr;
+      var nav = document.createElement('div'); nav.className = 'mnav';
+      var bp = document.createElement('button'); bp.type='button'; bp.textContent='‹'; bp.setAttribute('aria-label','Tháng trước');
+      var bn = document.createElement('button'); bn.type='button'; bn.textContent='›'; bn.setAttribute('aria-label','Tháng sau');
+      var lb = document.createElement('span'); nav.appendChild(bp); nav.appendChild(lb); nav.appendChild(bn);
+      function upd(){ lb.textContent = 'Tháng ' + (parseInt(sel.value)||'?') + '/' + (parseInt(yr.value)||''); }
+      function move(d){
+        var m = (parseInt(sel.value)||1) + d, y = parseInt(yr.value) || new Date().getFullYear();
+        if (m < 1){ m = 12; y--; } else if (m > 12){ m = 1; y++; }
+        sel.value = m; yr.value = y; upd();
+        if (sel.hasAttribute('onchange')) fire(sel,'change'); else if (yr.hasAttribute('onchange')) fire(yr,'change'); else { fire(sel,'change'); fire(yr,'change'); }
+      }
+      bp.addEventListener('click', function(){ move(-1); }); bn.addEventListener('click', function(){ move(1); });
+      sel.addEventListener('change', upd); yr.addEventListener('change', upd);
+      g1.parentNode.insertBefore(nav, g1);
+      g1.classList.add('m-gone'); if (g2 !== g1) g2.classList.add('m-gone');
+      nav._upd = upd; upd();
+    });
+    scope.querySelectorAll('.mnav').forEach(function(n){ if (n._upd) n._upd(); });
+  }
+
+  // (c) <select> dài → ô tìm kiếm gõ là lọc
+  function pickerFor(sel){
+    var title = (sel.closest('.form-group') && sel.closest('.form-group').querySelector('label') ? sel.closest('.form-group').querySelector('label').textContent : 'Chọn').replace(/\*/g,'').trim() || 'Chọn';
+    var sheet = document.getElementById('mob-sheet'), bg = document.getElementById('mob-sheet-bg');
+    document.getElementById('mob-sheet-title').textContent = '🔍 ' + title;
+    var body = document.getElementById('mob-sheet-body'); body.innerHTML = '';
+    var q = document.createElement('input'); q.type='search'; q.className='pick-search'; q.placeholder='Gõ vài chữ để lọc...'; q.setAttribute('autocomplete','off');
+    var list = document.createElement('div'); body.appendChild(q); body.appendChild(list);
+    var opts = Array.prototype.map.call(sel.options, function(o){ return { v:o.value, t:o.text, k:stripVN(o.text) }; });
+    function draw(){
+      var kw = stripVN(q.value).trim(), shown = 0, total = 0; list.innerHTML = '';
+      opts.forEach(function(o){
+        if (kw && o.k.indexOf(kw) < 0) return; total++;
+        if (shown >= 60) return; shown++;
+        var b = document.createElement('button'); b.type='button'; b.className = 'pick-item' + (o.v === sel.value ? ' cur' : ''); b.textContent = o.t;
+        b.addEventListener('click', function(){ sel.value = o.v; mobCloseSheet(); fireChange(sel); syncProxy(sel); });
+        list.appendChild(b);
+      });
+      if (total > shown){ var m=document.createElement('div'); m.className='pick-more'; m.textContent='Còn '+(total-shown)+' kết quả — gõ thêm để lọc'; list.appendChild(m); }
+      if (!total){ var e=document.createElement('div'); e.className='pick-more'; e.textContent='Không thấy "'+q.value+'"'; list.appendChild(e); }
+    }
+    q.addEventListener('input', draw); draw();
+    sheet.classList.add('pick'); sheet.classList.add('open'); bg.classList.add('open');
+    setTimeout(function(){ q.focus(); }, 30);
+  }
+  function syncProxy(sel){
+    var px = sel._proxy; if (!px) return;
+    var o = sel.options[sel.selectedIndex]; var txt = o ? o.text : '';
+    var empty = !sel.value; px.textContent = txt || 'Chạm để chọn...'; px.classList.toggle('empty', empty);
+  }
+  function searchableSelects(scope){
+    scope.querySelectorAll('select').forEach(function(sel){
+      if (sel.multiple || sel.getAttribute('data-mnav') || sel.options.length < 13) return;
+      if (!sel._proxy){
+        var px = document.createElement('button'); px.type='button'; px.className='sel-proxy';
+        px.addEventListener('click', function(){ pickerFor(sel); });
+        sel.parentNode.insertBefore(px, sel.nextSibling); sel._proxy = px;
+        sel.addEventListener('change', function(){ syncProxy(sel); });
+      }
+      sel.classList.add('m-gone'); syncProxy(sel);
+    });
+  }
+
+  // (d) Thẻ chọn nhanh (chips)
+  function setChips(anchorEl, key, label, names, onPick){
+    if (!anchorEl) return;
+    var host = anchorEl.closest('.form-group') || anchorEl;
+    var sig = key + '|' + names.join('|');
+    var cur = host.parentNode.querySelector('.m-chips[data-key="'+key+'"]');
+    if (cur && cur.getAttribute('data-sig') === sig) return;
+    if (cur) cur.remove();
+    if (!names.length) return;
+    var row = document.createElement('div'); row.className='m-chips'; row.setAttribute('data-key',key); row.setAttribute('data-sig',sig);
+    var l = document.createElement('span'); l.className='lbl'; l.textContent = label; row.appendChild(l);
+    names.forEach(function(nm){ var b=document.createElement('button'); b.type='button'; b.textContent=nm; b.addEventListener('click', function(){ onPick(nm); }); row.appendChild(b); });
+    host.parentNode.insertBefore(row, host);
+  }
+  function topNames(counter, n){
+    return Object.keys(counter).sort(function(a,b){ return counter[b]-counter[a]; }).slice(0,n);
+  }
+  function recentMKs(k){ var out=[], d=new Date(); for(var i=0;i<k;i++){ var m=d.getMonth()+1-i, y=d.getFullYear(); while(m<1){ m+=12; y--; } out.push(y+'-'+(m<10?'0'+m:m)); } return out; }
+  function chips(scope){
+    if (typeof S === 'undefined' || !S) return;
+    var mks = recentMKs(3);
+    var inv = document.getElementById('inv-q-ten');
+    if (inv && scope.contains(inv)){
+      var c = {}; mks.forEach(function(mk){ (S.inventory && S.inventory[mk] || []).forEach(function(e){ if (e.ten) c[e.ten] = (c[e.ten]||0) + 1; }); });
+      setChips(inv, 'inv', 'Hay nhập', topNames(c,8), function(nm){
+        inv.value = nm; fire(inv,'input'); var sl = document.getElementById('inv-q-sl'); if (sl){ sl.focus(); sl.select && sl.select(); }
+      });
+    }
+    var huy = document.getElementById('huy-ten');
+    if (huy && scope.contains(huy)){
+      var ch = {}; mks.forEach(function(mk){ (S.huy_hang && S.huy_hang[mk] || []).forEach(function(e){ if (e.ten) ch[e.ten] = (ch[e.ten]||0) + 2; });
+        (S.inventory && S.inventory[mk] || []).forEach(function(e){ if (e.ten) ch[e.ten] = (ch[e.ten]||0) + 1; }); });
+      setChips(huy, 'huy', 'Hay hủy', topNames(ch,8), function(nm){
+        huy.value = nm; fire(huy,'input'); var sl = document.getElementById('huy-sl'); if (sl){ sl.focus(); }
+      });
+    }
+    var bs = document.getElementById('bh-search');
+    if (bs && scope.contains(bs) && S.menu){
+      var cb = {}; mks.slice(0,2).forEach(function(mk){ var m = S.ban_hang && S.ban_hang[mk] || {};
+        Object.keys(m).forEach(function(k){ var id = String(k).replace(/_kho$/,''); var tot = Object.keys(m[k]||{}).reduce(function(a,d){ return a + (parseFloat(m[k][d])||0); },0); if (tot>0) cb[id] = (cb[id]||0) + tot; }); });
+      var names = []; topNames(cb,12).forEach(function(id){ var mon = S.menu.filter(function(x){ return String(x.id)===id; })[0]; if (mon && names.indexOf(mon.ten)<0) names.push(mon.ten); });
+      setChips(bs, 'bh', 'Bán chạy', names.slice(0,8), function(nm){
+        bs.value = nm; fire(bs,'input'); try{ bs.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){}
+      });
+    }
+  }
+
+  // (e) Sổ nhập hàng / hủy hàng → thẻ 2 dòng
+  function twoLine(tbl){
+    var id = tbl.tBodies[0] && tbl.tBodies[0].id;
+    if (id !== 'inv-tbody' && id !== 'huy-tbody') return;
+    var labels = labelsOf(tbl); if (!labels) return;
+    for (var r=0;r<tbl.rows.length;r++){
+      var tr = tbl.rows[r]; if (tr.parentNode.tagName==='THEAD' || tr.getAttribute('data-m2') || tr.classList.contains('m-banner') || tr.classList.contains('m-total')) continue;
+      if (!tr.getAttribute('data-mdone')) continue;
+      var col = 0, ok = false;
+      for (var c=0;c<tr.cells.length;c++){
+        var td = tr.cells[c], lb = (labels[col]||'').toLowerCase(), cs = td.colSpan||1; col += cs;
+        if (cs > 1) { ok = false; break; }
+        if (td.classList.contains('m-title')) continue;
+        if (/thành tiền/.test(lb)) { td.classList.add('m-amt'); ok = true; }
+        else if (lb === '' ) { td.classList.add('m-act'); }
+        else if (/^#|nhóm|giá chuẩn/.test(lb)) { td.classList.add('m-hide'); }
+        else {
+          td.classList.add('m-meta');
+          if (/^(số lượng|sl hủy|sl)/.test(lb)) { td.setAttribute('data-short','SL'); td.style.order = 4; }
+          else if (/^đvt/.test(lb)) { td.style.order = 5; }
+          else if (/đơn giá|^giá$/.test(lb)) { td.setAttribute('data-short','ĐG'); td.style.order = 6; }
+          else if (/^ngày/.test(lb)) { td.style.order = 3; }
+          else { td.style.order = 7; }
+        }
+      }
+      if (ok){ tr.classList.add('m-row'); tr.setAttribute('data-m2','1'); }
+    }
+  }
+
   var obs = null, pending = false;
   function enhance(){
     pending = false; if (!isMobile()) return;
@@ -9176,6 +9615,11 @@ let timerCapNhatBtp = null;
           for (var r=0;r<tbl.rows.length;r++){
             var tr = tbl.rows[r]; if (tr.parentNode.tagName==='THEAD' || tr.getAttribute('data-mdone')) continue;
             if (tr.closest('table')!==tbl) continue; // hàng của bảng lồng bên trong do chính bảng đó xử lý
+            if (tr.parentNode.tagName==='TFOOT'){   // dòng TỔNG: giữ gọn 1 hàng, bỏ ô trống và nhãn
+              tr.classList.add('m-foot'); tr.setAttribute('data-mdone','1');
+              for (var f=0; f<tr.cells.length; f++){ var fc = tr.cells[f]; if (!(fc.textContent||'').trim() && !fc.querySelector('input,select,button')) fc.classList.add('m-hide'); }
+              continue;
+            }
             var col=0, hasSpan=false;
             for (var c=0;c<tr.cells.length;c++){
               var td = tr.cells[c], cs = td.colSpan||1;
@@ -9199,7 +9643,12 @@ let timerCapNhatBtp = null;
           }
         });
         ['bh-ngay','inv-q-sl'].forEach(function(id){ var e = document.getElementById(id); if (e && pg.contains(e)) addStepper(e); });
+        pg.querySelectorAll('table.m-card').forEach(twoLine);
       }
+      // [v15] áp dụng cho trang đang mở VÀ các hộp thoại đang mở
+      var scopes = []; if (pg) scopes.push(pg);
+      document.querySelectorAll('.modal-bg.open').forEach(function(m){ scopes.push(m); });
+      scopes.forEach(function(sc){ numericKeys(sc); monthNav(sc); searchableSelects(sc); chips(sc); });
     } finally {
       if (obs) obs.observe(document.getElementById('app-root'), {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
     }
